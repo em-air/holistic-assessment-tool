@@ -66,17 +66,20 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+      (event, session) => {
         const currentUser = session?.user ?? null;
         setUser(currentUser);
-        
+
         if (currentUser) {
-          // Small delay to allow trigger to create profile
-          if (event === 'SIGNED_IN') {
-            setTimeout(() => fetchProfile(currentUser.id), 500);
-          } else {
-            await fetchProfile(currentUser.id);
-          }
+          // IMPORTANT: never await Supabase calls inside this callback. Supabase holds
+          // its auth lock while the callback runs, so any call that needs the session
+          // (getSession, .from(), signOut) would deadlock and hang the whole app.
+          // Defer the work to the next tick instead.
+          // SIGNED_IN gets a small delay to allow the trigger to create the profile.
+          const delay = event === 'SIGNED_IN' ? 500 : 0;
+          setTimeout(() => {
+            fetchProfile(currentUser.id).catch(err => logger.error('Profile fetch failed:', err));
+          }, delay);
         } else {
           setProfile(null);
         }
@@ -94,7 +97,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(null);
       setProfile(null);
       // Then sign out from Supabase (clears sessionStorage)
-      await supabase.auth.signOut();
+      // Never let a stuck call block the UI: cap the wait at 5s. 'local' scope
+      // clears this tab's session without needing a network round trip.
+      await Promise.race([
+        supabase.auth.signOut({ scope: 'local' }),
+        new Promise(resolve => setTimeout(resolve, 5000)),
+      ]);
     } catch (error) {
       logger.error('Error during sign out:', error);
       // Ensure state is cleared even if Supabase call fails
