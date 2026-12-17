@@ -40,7 +40,7 @@ export function computeVarkScores(
 
 /**
  * Full scoring pipeline.
- * Mixed = top two scores differ by 2 or fewer.
+ * Mixed = top two scores differ by 1 or fewer (12-question quiz).
  */
 export function calculateVarkResult(
   answers: VarkAnswers,
@@ -55,7 +55,7 @@ export function calculateVarkResult(
 
   const primaryDimension = ranked[0][0];
   const secondaryDimension = ranked[1][0];
-  const isMixed = ranked[0][1] - ranked[1][1] <= 2;
+  const isMixed = ranked[0][1] - ranked[1][1] <= 1;
   const profileKey: LearningDimension | 'mixed' = isMixed ? 'mixed' : primaryDimension;
 
   const percentages: VarkScores = {

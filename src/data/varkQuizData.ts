@@ -100,16 +100,6 @@ export const varkQuestions: VarkQuestion[] = [
     ],
   },
   {
-    id: 9,
-    question: 'You want to learn a magic trick.',
-    options: [
-      { id: 'A', label: 'Watch a video', example: 'I learn by seeing.', dimension: 'visual' },
-      { id: 'B', label: 'Listen to someone explain it', example: 'I learn by hearing.', dimension: 'auditory' },
-      { id: 'C', label: 'Read instructions', example: 'I learn from written steps.', dimension: 'reading' },
-      { id: 'D', label: 'Practice it myself', example: 'I learn through doing.', dimension: 'kinesthetic' },
-    ],
-  },
-  {
     id: 10,
     question: 'When doing science...',
     options: [
@@ -117,16 +107,6 @@ export const varkQuestions: VarkQuestion[] = [
       { id: 'B', label: 'Listen to explanations', example: 'Talking helps me understand.', dimension: 'auditory' },
       { id: 'C', label: 'Read information', example: 'Reading helps me understand.', dimension: 'reading' },
       { id: 'D', label: 'Do the experiment', example: 'Hands-on learning helps me.', dimension: 'kinesthetic' },
-    ],
-  },
-  {
-    id: 11,
-    question: 'You are learning a new board game.',
-    options: [
-      { id: 'A', label: 'Watch others play', example: 'I learn by watching.', dimension: 'visual' },
-      { id: 'B', label: 'Listen to the rules', example: 'I learn by listening.', dimension: 'auditory' },
-      { id: 'C', label: 'Read the rules', example: 'I learn by reading.', dimension: 'reading' },
-      { id: 'D', label: 'Start playing', example: 'I learn by doing.', dimension: 'kinesthetic' },
     ],
   },
   {
@@ -140,16 +120,6 @@ export const varkQuestions: VarkQuestion[] = [
     ],
   },
   {
-    id: 13,
-    question: 'You are learning about space.',
-    options: [
-      { id: 'A', label: 'Look at pictures and videos', example: 'Visuals help me learn.', dimension: 'visual' },
-      { id: 'B', label: 'Listen to a teacher explain', example: 'Talking helps me learn.', dimension: 'auditory' },
-      { id: 'C', label: 'Read a book about space', example: 'Reading helps me learn.', dimension: 'reading' },
-      { id: 'D', label: 'Build a model of the solar system', example: 'Making things helps me learn.', dimension: 'kinesthetic' },
-    ],
-  },
-  {
     id: 14,
     question: 'You are trying a new app.',
     options: [
@@ -157,16 +127,6 @@ export const varkQuestions: VarkQuestion[] = [
       { id: 'B', label: 'Listen to someone explain it', example: 'Spoken instructions help me.', dimension: 'auditory' },
       { id: 'C', label: 'Read help pages', example: 'Written instructions help me.', dimension: 'reading' },
       { id: 'D', label: 'Tap around and explore', example: 'I learn through trying.', dimension: 'kinesthetic' },
-    ],
-  },
-  {
-    id: 15,
-    question: 'You need to learn classroom rules.',
-    options: [
-      { id: 'A', label: 'See a poster with pictures', example: 'Pictures help me remember.', dimension: 'visual' },
-      { id: 'B', label: 'Hear the teacher explain them', example: 'Listening helps me remember.', dimension: 'auditory' },
-      { id: 'C', label: 'Read the rules sheet', example: 'Reading helps me remember.', dimension: 'reading' },
-      { id: 'D', label: 'Practice following them', example: 'Doing helps me remember.', dimension: 'kinesthetic' },
     ],
   },
   {
